@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Penjaga Ekosistem: Biotik vs Abiotik — IPAS Paket A</title>
+  <style>
+    /* =========================================================================
+       VARIABEL TEMA CERAH RAMAH ANAK PAKET A & PID / LAYAR SENTUH
+       ========================================================================= */
+    :root {
+      --sky-top: #e0f7fa;
+      --sky-mid: #f1f8e9;
+      --sky-bot: #fffde7;
+
+      --surface: #ffffff;
+      --surface-soft: #f4fbf8;
+      --surface-alt: #f8fafc;
+      --text-main: #0f291e;
+      --text-muted: #3b584b;
+      --text-dim: #64748b;
+
+      --biotic-main: #15803d;
+      --biotic-bright: #22c55e;
+      --biotic-light: #dcfce7;
+      --biotic-border: #16a34a;
+
+      --abiotic-main: #0369a1;
+      --abiotic-bright: #0ea5e9;
+      --abiotic-light: #e0f2fe;
+      --abiotic-border: #0284c7;
+
+      --amber: #f59e0b;
+      --amber-deep: #d97706;
+      --amber-light: #fef3c7;
+
+      --coral: #e11d48;
+      --coral-light: #ffe4e6;
+
+      --violet: #7c3aed;
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 12px 30px rgba(15, 41, 30, 0.12);
+      --shadow-btn: 0 7px 0 rgba(15, 41, 30, 0.16);
+
+      --font-kids: "Nunito", "Fredoka", "Comic Sans MS", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: var(--font-kids);
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* Dekorasi awan & bukit lembut di latar belakang */
+    .bg-scenery {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px clamp(12px, 2.2vw, 24px) 28px;
+    }
+
+    /* =========================================================================
+       TOMBOL BESAR & INTERAKSI SENTUH / PID / MOUSE
+       ========================================================================= */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, box-shadow 0.14s ease, background-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 rgba(15, 41, 30, 0.16);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 4px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-lg {
+      min-height: 60px;
+      padding: 14px 26px;
+      font-size: clamp(1.08rem, 1.9vw, 1.28rem);
+      border-radius: var(--radius-lg);
+    }
+
+    .btn-play {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      color: #ffffff;
+      border: 3px solid #14532d;
+    }
+
+    .btn-abiotic {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      border: 3px solid #0c4a6e;
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #fbbf24, #d97706);
+      color: #1e1300;
+      border: 3px solid #92400e;
+    }
+
+    .btn-soft {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 2.5px solid #cbd5e1;
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border: 2.5px solid #fda4af;
+    }
+
+    /* =========================================================================
+       TOPBAR GLOBAL
+       ========================================================================= */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+      font-weight: 900;
+      color: var(--biotic-main);
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: clamp(0.8rem, 1.35vw, 0.94rem);
+      font-weight: 700;
+      color: var(--abiotic-main);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       KARTU & PANEL HALAMAN
+       ========================================================================= */
+    .panel {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: clamp(16px, 2.8vw, 28px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .chip-biotic {
+      background: var(--biotic-light);
+      color: var(--biotic-main);
+      border: 2px solid var(--biotic-border);
+    }
+
+    .chip-abiotic {
+      background: var(--abiotic-light);
+      color: var(--abiotic-main);
+      border: 2px solid var(--abiotic-border);
+    }
+
+    .chip-amber {
+      background: var(--amber-light);
+      color: #92400e;
+      border: 2px solid var(--amber);
+    }
+
+    /* =========================================================================
+       HALAMAN PEMBUKA
+       ========================================================================= */
+    .start-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .start-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      margin: 10px 0 8px;
+      font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .hero-title .hi-biotic {
+      color: var(--biotic-main);
+    }
+
+    .hero-title .hi-abiotic {
+      color: var(--abiotic-main);
+    }
+
+    .hero-desc {
+      margin: 0 0 14px;
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .preview-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .preview-duo {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .zone-sample {
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .zone-sample.biotic {
+      background: var(--biotic-light);
+      border: 3px solid var(--biotic-border);
+    }
+
+    .zone-sample.abiotic {
+      background: var(--abiotic-light);
+      border: 3px solid var(--abiotic-border);
+    }
+
+    .setup-box {
+      background: var(--surface-alt);
+      border: 2.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .option-group-label {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 12px 0 8px;
+      display: block;
+    }
+
+    .choice-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .choice-btn {
+      min-height: 52px;
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: none;
+    }
+
+    .choice-btn.active {
+      background: #fef3c7;
+      border-color: var(--amber-deep);
+      color: #78350f;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .choice-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       KALIBRASI KAMERA & PETUNJUK
+       ========================================================================= */
+    .calib-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .calib-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .camera-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 4px solid var(--abiotic-border);
+    }
+
+    .camera-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1); /* Mirror intuitif seperti cermin/PID */
+      display: block;
+    }
+
+    .camera-zone-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cam-half-left {
+      border-right: 3px dashed rgba(255, 255, 255, 0.7);
+      background: rgba(34, 197, 94, 0.14);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .cam-half-right {
+      background: rgba(14, 165, 233, 0.14);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .cam-tag {
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: #e2e8f0;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      margin: 8px 0;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+      transition: width 0.1s linear;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 14px 0 20px;
+    }
+
+    .guide-card {
+      background: var(--surface-soft);
+      border: 2.5px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .guide-card.blue {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .guide-card.gold {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    /* =========================================================================
+       ARENA PERMAINAN OBJEK JATUH (MULTI-TOUCH, DRAG, TAP & KAMERA)
+       ========================================================================= */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .hud-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hud-tile {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: 0 4px 0 rgba(15, 41, 30, 0.08);
+    }
+
+    .hud-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .hud-val {
+      font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .game-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(460px, 64vh, 660px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 4px solid #7dd3fc;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #dcfce7 82%, #bbf7d0 100%);
+      box-shadow: var(--shadow-card);
+      touch-action: none;
+    }
+
+    /* Kamera mini overlay di sudut arena saat sensor kamera aktif */
+    .mini-cam-pip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 138px;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      z-index: 15;
+      background: #0f172a;
+      pointer-events: none;
+    }
+
+    .mini-cam-pip video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .mini-cam-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      right: 4px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+
+    /* Objek jatuh interaktif */
+    .falling-item {
+      position: absolute;
+      width: clamp(118px, 16vw, 156px);
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 3.5px solid #334155;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: grab;
+      touch-action: none;
+      z-index: 10;
+      will-change: transform;
+    }
+
+    .falling-item.dragging {
+      cursor: grabbing;
+      border-color: var(--amber-deep);
+      box-shadow: 0 14px 28px rgba(217, 119, 6, 0.35);
+      z-index: 20;
+    }
+
+    .falling-item.targeted-left {
+      border-color: var(--biotic-main);
+      background: #f0fdf4;
+    }
+
+    .falling-item.targeted-right {
+      border-color: var(--abiotic-main);
+      background: #f0f9ff;
+    }
+
+    .falling-label {
+      font-size: clamp(0.84rem, 1.3vw, 0.98rem);
+      font-weight: 900;
+      color: var(--text-main);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Dua zona jawaban besar di bagian bawah arena */
+    .drop-zones {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 126px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px;
+      z-index: 8;
+    }
+
+    .drop-zone {
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-weight: 900;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .drop-zone.biotic {
+      background: rgba(34, 197, 94, 0.26);
+      border: 4px dashed var(--biotic-main);
+      color: #14532d;
+    }
+
+    .drop-zone.abiotic {
+      background: rgba(14, 165, 233, 0.26);
+      border: 4px dashed var(--abiotic-main);
+      color: #0c4a6e;
+    }
+
+    .drop-zone.active-hover {
+      transform: scale(1.02);
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .drop-zone.flash-ok {
+      background: rgba(34, 197, 94, 0.65) !important;
+      color: #ffffff !important;
+    }
+
+    .drop-zone.flash-err {
+      background: rgba(225, 29, 72, 0.6) !important;
+      color: #ffffff !important;
+    }
+
+    /* Tombol arah cepat untuk PID / Layar Sentuh & Keyboard */
+    .quick-steer-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .quick-steer-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .steer-status-center {
+        grid-column: 1 / -1;
+        order: -1;
+        text-align: center;
+      }
+    }
+
+    .steer-btn {
+      min-height: 58px;
+      border-radius: var(--radius-md);
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      touch-action: none;
+    }
+
+    .steer-btn.left {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #ffffff;
+      border: 3px solid #14532d;
+    }
+
+    .steer-btn.right {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      border: 3px solid #0c4a6e;
+    }
+
+    /* Banner umpan balik edukatif di bawah/atas arena */
+    .edu-feedback {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .edu-feedback.good {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .edu-feedback.bad {
+      background: #fff1f2;
+      border-color: #fb7185;
+      color: #881337;
+    }
+
+    /* Overlay Jeda / Pause */
+    .pause-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 30;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       RINGKASAN HASIL & PAPAN PERINGKAT LOKAL
+       ========================================================================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    @media (max-width: 780px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .review-list {
+      max-height: 290px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-right: 4px;
+    }
+
+    .review-row {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.96rem;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .leaderboard-table th {
+      background: #f1f5f9;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    /* Modal konfirmasi lokal ramah anak (tanpa window.confirm bawaan browser) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 95;
+    }
+
+    .modal-card {
+      max-width: 420px;
+      width: 100%;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f291e;
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.94rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 85;
+    }
+  </style>
+</head>
+<body>
+  <!-- Latar Pemandangan Alam Cerah -->
+  <div class="bg-scenery" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="none">
+      <circle cx="160" cy="120" r="90" fill="#ffffff" opacity="0.65"/>
+      <circle cx="220" cy="130" r="70" fill="#ffffff" opacity="0.65"/>
+      <circle cx="1220" cy="145" r="85" fill="#ffffff" opacity="0.6"/>
+      <path d="M0 780 Q 360 670 720 770 T 1440 750 L 1440 900 L 0 900 Z" fill="#86efac" opacity="0.35"/>
+    </svg>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modalContainer"></div>
+
+  <div class="shell">
+    <!-- HEADER GLOBAL -->
+    <header class="topbar">
+      <div class="brand">
+        <!-- SVG Logo Penjaga Ekosistem -->
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+          <circle cx="34" cy="14" r="6" fill="#fbbf24"/>
+          <path d="M14 33 C14 21, 24 16, 32 19 C29 28, 22 33, 14 33 Z" fill="#16a34a"/>
+          <path d="M10 37 Q 24 31 38 37" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">Petualangan Penjaga Ekosistem: Biotik vs Abiotik</h1>
+          <p class="brand-sub">IPAS Paket A • Mengidentifikasi Komponen Biotik &amp; Abiotik</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" id="btnGlobalSound" class="btn btn-soft" aria-pressed="false">
+          <span id="soundIcon">🔊</span>
+          <span id="soundText">Suara</span>
+        </button>
+        <button type="button" id="btnGlobalFullscreen" class="btn btn-soft" aria-pressed="false">
+          <span id="fsIcon">⛶</span>
+          <span id="fsText">Layar Penuh</span>
+        </button>
+        <button type="button" id="btnGlobalHome" class="btn btn-soft" style="display:none;">
+          🏠 Beranda
+        </button>
+      </div>
+    </header>
+
+    <!-- KONTEN DINAMIS PER HALAMAN -->
+    <main id="mainView"></main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. BANK OBJEK EKOSISTEM (BIOTIK & ABIOTIK) DENGAN ILUSTRASI SVG INLINE
+       ========================================================================= */
+    const ECOSYSTEM_ITEMS = [
+      // KOMPONEN BIOTIK (Makhluk Hidup)
+      {
+        id: "katak",
+        name: "Katak Sawah",
+        category: "biotic",
+        reason: "Katak adalah hewan amfibi yang bernapas, tumbuh, dan berkembang biak sehingga termasuk komponen biotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><ellipse cx="32" cy="30" rx="18" ry="12" fill="#22c55e"/><circle cx="22" cy="16" r="6" fill="#22c55e"/><circle cx="42" cy="16" r="6" fill="#22c55e"/><circle cx="22" cy="16" r="2.5" fill="#0f172a"/><circle cx="42" cy="16" r="2.5" fill="#0f172a"/><path d="M25 32 Q32 37 39 32" stroke="#14532d" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "pakis",
+        name: "Pohon Pakis",
+        category: "biotic",
+        reason: "Pohon pakis adalah tumbuhan yang hidup, berfotosintesis, dan tumbuh sehingga termasuk komponen biotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M32 45 V16" stroke="#15803d" stroke-width="4" stroke-linecap="round"/><path d="M32 24 C20 18, 12 22, 10 30 C18 30, 26 28, 32 24 Z" fill="#22c55e"/><path d="M32 20 C44 14, 52 18, 54 26 C46 26, 38 24, 32 20 Z" fill="#4ade80"/><path d="M32 14 C24 6, 38 6, 32 14 Z" fill="#16a34a"/></svg>`
+      },
+      {
+        id: "koi",
+        name: "Ikan Koi",
+        category: "biotic",
+        reason: "Ikan koi adalah makhluk hidup air yang bergerak, makan, dan bernapas sehingga termasuk komponen biotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><ellipse cx="30" cy="25" rx="16" ry="10" fill="#fb923c"/><polygon points="45,25 57,16 57,34" fill="#f97316"/><circle cx="20" cy="23" r="2.5" fill="#0f172a"/><circle cx="31" cy="23" r="4.5" fill="#ffffff"/></svg>`
+      },
+      {
+        id: "jamur",
+        name: "Jamur Kayu",
+        category: "biotic",
+        reason: "Jamur kayu adalah organisme pengurai (makhluk hidup) yang membantu menguraikan sisa kayu lapuk.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><rect x="27" y="25" width="10" height="17" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><path d="M14 26 C14 13, 50 13, 50 26 Z" fill="#ef4444"/><circle cx="25" cy="20" r="2.5" fill="#ffffff"/><circle cx="36" cy="18" r="2" fill="#ffffff"/><circle cx="41" cy="23" r="2" fill="#ffffff"/></svg>`
+      },
+      {
+        id: "burung-hantu",
+        name: "Burung Hantu",
+        category: "biotic",
+        reason: "Burung hantu adalah hewan predator alami dalam ekosistem yang termasuk komponen biotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><ellipse cx="32" cy="27" rx="13" ry="16" fill="#a16207"/><circle cx="27" cy="21" r="4.5" fill="#fef08a"/><circle cx="37" cy="21" r="4.5" fill="#fef08a"/><circle cx="27" cy="21" r="2" fill="#0f172a"/><circle cx="37" cy="21" r="2" fill="#0f172a"/><polygon points="32,24 29,29 35,29" fill="#f59e0b"/></svg>`
+      },
+      {
+        id: "kupu",
+        name: "Kupu-Kupu",
+        category: "biotic",
+        reason: "Kupu-kupu adalah serangga penyerbuk yang hidup dan berkembang biak sehingga termasuk komponen biotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><ellipse cx="22" cy="20" rx="10" ry="8" fill="#c084fc"/><ellipse cx="42" cy="20" rx="10" ry="8" fill="#c084fc"/><ellipse cx="23" cy="31" rx="7" ry="6" fill="#a855f7"/><ellipse cx="41" cy="31" rx="7" ry="6" fill="#a855f7"/><rect x="30" y="14" width="4" height="22" rx="2" fill="#1e293b"/></svg>`
+      },
+      {
+        id: "cacing",
+        name: "Cacing Tanah",
+        category: "biotic",
+        reason: "Cacing tanah adalah hewan kecil penyubur tanah yang hidup di dalam tanah (komponen biotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M12 31 Q 22 18 32 30 T 52 26" fill="none" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/><circle cx="51" cy="25" r="1.8" fill="#831843"/></svg>`
+      },
+      {
+        id: "rumput",
+        name: "Rumput Liar",
+        category: "biotic",
+        reason: "Rumput liar adalah tumbuhan produsen dalam ekosistem yang termasuk komponen biotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M20 42 Q 14 22 10 14" stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M32 42 Q 32 18 32 10" stroke="#22c55e" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M44 42 Q 50 22 54 14" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "kepiting",
+        name: "Kepiting Bakau",
+        category: "biotic",
+        reason: "Kepiting bakau adalah hewan ekosistem pesisir/bakau yang termasuk komponen biotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><ellipse cx="32" cy="28" rx="13" ry="9" fill="#ea580c"/><path d="M20 24 L11 16 M44 24 L53 16" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="25" r="2" fill="#0f172a"/><circle cx="36" cy="25" r="2" fill="#0f172a"/></svg>`
+      },
+      {
+        id: "lebah",
+        name: "Lebah Madu",
+        category: "biotic",
+        reason: "Lebah madu adalah makhluk hidup yang membantu penyerbukan bunga (komponen biotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><ellipse cx="32" cy="28" rx="12" ry="9" fill="#facc15"/><path d="M28 20 V36 M35 20 V36" stroke="#0f172a" stroke-width="3"/><ellipse cx="27" cy="17" rx="6" ry="4" fill="#e0f2fe" opacity="0.85"/><ellipse cx="37" cy="17" rx="6" ry="4" fill="#e0f2fe" opacity="0.85"/></svg>`
+      },
+
+      // KOMPONEN ABIOTIK (Benda Tak Hidup / Faktor Fisik-Kimia)
+      {
+        id: "matahari",
+        name: "Sinar Matahari",
+        category: "abiotic",
+        reason: "Sinar matahari adalah sumber energi cahaya & panas tak hidup yang penting untuk tumbuhan (komponen abiotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><circle cx="32" cy="25" r="11" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><line x1="32" y1="5" x2="32" y2="10"/><line x1="32" y1="40" x2="32" y2="45"/><line x1="12" y1="25" x2="17" y2="25"/><line x1="47" y1="25" x2="52" y2="25"/><line x1="18" y1="11" x2="22" y2="15"/><line x1="42" y1="35" x2="46" y2="39"/><line x1="46" y1="11" x2="42" y2="15"/><line x1="22" y1="35" x2="18" y2="39"/></g></svg>`
+      },
+      {
+        id: "air-sungai",
+        name: "Air Sungai",
+        category: "abiotic",
+        reason: "Air sungai adalah zat cair tak hidup yang menjadi tempat hidup dan kebutuhan makhluk hidup (komponen abiotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M32 8 C20 22, 16 28, 16 34 A16 14 0 0 0 48 34 C48 28, 44 22, 32 8 Z" fill="#0ea5e9"/><path d="M24 34 Q 28 38 32 34" stroke="#e0f2fe" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "batu-kali",
+        name: "Batu Kali",
+        category: "abiotic",
+        reason: "Batu kali adalah benda padat tak hidup penyusun lingkungan fisik sungai/darat (komponen abiotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><polygon points="14,36 20,17 42,15 51,33 40,41 20,41" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/></svg>`
+      },
+      {
+        id: "angin",
+        name: "Udara & Angin",
+        category: "abiotic",
+        reason: "Udara dan angin adalah campuran gas tak hidup yang dibutuhkan untuk bernapas (komponen abiotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M10 20 H40 A6 6 0 1 0 36 11" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><path d="M12 31 H46 A5 5 0 1 1 42 39" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "tanah-subur",
+        name: "Tanah Subur",
+        category: "abiotic",
+        reason: "Tanah sebagai media mineral tak hidup tempat akar tumbuhan tumbuh termasuk komponen abiotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M10 38 Q 22 20 36 32 Q 46 22 54 38 Z" fill="#78350f"/><circle cx="24" cy="34" r="2" fill="#fde68a"/><circle cx="38" cy="35" r="2" fill="#fde68a"/></svg>`
+      },
+      {
+        id: "awan-hujan",
+        name: "Awan & Hujan",
+        category: "abiotic",
+        reason: "Awan dan air hujan adalah fenomena cuaca/air tak hidup yang membasahi ekosistem (komponen abiotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M18 28 A9 9 0 0 1 24 14 A12 12 0 0 1 46 18 A8 8 0 0 1 46 28 Z" fill="#cbd5e1"/><line x1="22" y1="33" x2="19" y2="41" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="33" x2="29" y2="41" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/><line x1="42" y1="33" x2="39" y2="41" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "pasir-pantai",
+        name: "Pasir Pantai",
+        category: "abiotic",
+        reason: "Pasir pantai terdiri atas butiran mineral tak hidup di pesisir sehingga termasuk komponen abiotik.",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M8 38 Q 32 24 56 38 V43 H8 Z" fill="#fde047"/><circle cx="22" cy="36" r="1.8" fill="#ca8a04"/><circle cx="34" cy="34" r="1.8" fill="#ca8a04"/><circle cx="44" cy="37" r="1.8" fill="#ca8a04"/></svg>`
+      },
+      {
+        id: "cahaya-bulan",
+        name: "Cahaya Malam",
+        category: "abiotic",
+        reason: "Cahaya dan suhu malam hari adalah faktor fisik tak hidup dalam lingkungan (komponen abiotik).",
+        svg: `<svg width="56" height="44" viewBox="0 0 64 50"><path d="M38 11 A14 14 0 1 0 46 35 A11 11 0 1 1 38 11 Z" fill="#fde047" stroke="#eab308" stroke-width="2"/></svg>`
+      }
+    ];
+
+    const DIFFICULTY_CONFIG = {
+      easy: {
+        label: "Mudah",
+        sub: "Santai • 1 objek",
+        fallSpeed: 68, // px per detik
+        spawnInterval: 2300,
+        maxConcurrent: 2,
+        speedMult: 1.0
+      },
+      medium: {
+        label: "Sedang",
+        sub: "Ceria • 2 objek",
+        fallSpeed: 102,
+        spawnInterval: 1750,
+        maxConcurrent: 3,
+        speedMult: 1.25
+      },
+      hard: {
+        label: "Menantang",
+        sub: "Cepat • 3 objek",
+        fallSpeed: 138,
+        spawnInterval: 1350,
+        maxConcurrent: 4,
+        speedMult: 1.5
+      }
+    };
+
+    /* =========================================================================
+       2. AUDIO SINTETIS WEB AUDIO API (TANPA FILE EKSTERNAL)
+       ========================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (muted) return null;
+        try {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) ctx = new AC();
+          }
+          if (ctx && ctx.state === "suspended") ctx.resume();
+          return ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, dur, type = "sine", delay = 0, vol = 0.14) {
+        const ac = getCtx();
+        if (!ac) return;
+        try {
+          const t = ac.currentTime + delay;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch (e) {}
+      }
+
+      return {
+        setMuted(m) { muted = Boolean(m); },
+        isMuted() { return muted; },
+        tap() { playTone(540, 0.06, "triangle", 0, 0.1); },
+        correct(combo = 1) {
+          const boost = Math.min(combo - 1, 6) * 35;
+          playTone(523.25 + boost, 0.11, "sine", 0, 0.15);
+          playTone(783.99 + boost, 0.18, "sine", 0.09, 0.16);
+        },
+        wrong() {
+          playTone(230, 0.15, "sawtooth", 0, 0.11);
+          playTone(170, 0.2, "sawtooth", 0.12, 0.11);
+        },
+        finish() {
+          playTone(523.25, 0.12, "triangle", 0, 0.15);
+          playTone(659.25, 0.12, "triangle", 0.11, 0.15);
+          playTone(783.99, 0.12, "triangle", 0.22, 0.15);
+          playTone(1046.5, 0.32, "sine", 0.34, 0.18);
+        }
+      };
+    })();
+
+    /* =========================================================================
+       3. KONFETI SINGKAT MENGGUNAKAN CANVAS
+       ========================================================================= */
+    const Confetti = (() => {
+      const c = document.getElementById("confettiCanvas");
+      const g = c ? c.getContext("2d") : null;
+      let parts = [];
+      let raf = null;
+
+      function resize() {
+        if (!c) return;
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function burst(ms = 2200) {
+        if (!c || !g) return;
+        resize();
+        const palette = ["#22c55e", "#0ea5e9", "#f59e0b", "#ec4899", "#8b5cf6"];
+        parts = Array.from({ length: 70 }, () => ({
+          x: Math.random() * c.width,
+          y: -15 - Math.random() * 120,
+          w: 8 + Math.random() * 6,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          ang: Math.random() * Math.PI * 2,
+          vAng: (Math.random() - 0.5) * 0.2,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        }));
+
+        if (raf) cancelAnimationFrame(raf);
+        const t0 = performance.now();
+        function frame(now) {
+          g.clearRect(0, 0, c.width, c.height);
+          parts.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.ang += p.vAng;
+            g.save();
+            g.translate(p.x, p.y);
+            g.rotate(p.ang);
+            g.fillStyle = p.color;
+            g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            g.restore();
+          });
+          if (now - t0 < ms) {
+            raf = requestAnimationFrame(frame);
+          } else {
+            g.clearRect(0, 0, c.width, c.height);
+            raf = null;
+          }
+        }
+        raf = requestAnimationFrame(frame);
+      }
+
+      return { burst };
+    })();
+
+    /* =========================================================================
+       4. SENSOR GERAKAN KAMERA LOKAL (TANPA MEREKAM / MENGIRIM GAMBAR)
+       ========================================================================= */
+    const CameraMotionSensor = (() => {
+      const procCanvas = document.createElement("canvas");
+      procCanvas.width = 64;
+      procCanvas.height = 48;
+      const procCtx = procCanvas.getContext("2d", { willReadFrequently: true });
+
+      let stream = null;
+      let videoEl = null;
+      let prevFrame = null;
+      let sensitivity = 55; // 10 - 100
+      let active = false;
+      let rafId = null;
+      let lastWaveTime = 0;
+      let onMotionCallback = null;
+
+      async function startCamera(targetVideo) {
+        videoEl = targetVideo;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          return { ok: false, reason: "Perangkat/browser tidak mendukung akses kamera. Gunakan Mode Sentuh/Mouse." };
+        }
+        try {
+          stopCamera();
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user", width: { ideal: 320 }, height: { ideal: 240 } },
+            audio: false
+          });
+          if (videoEl) {
+            videoEl.srcObject = stream;
+            await videoEl.play().catch(() => {});
+          }
+          prevFrame = null;
+          active = true;
+          startLoop();
+          return { ok: true };
+        } catch (err) {
+          return {
+            ok: false,
+            reason: "Kamera tidak tersedia atau izin ditolak. Mode Sentuh/Mouse tetap aktif sepenuhnya."
+          };
+        }
+      }
+
+      function stopCamera() {
+        active = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        if (stream) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          stream = null;
+        }
+        prevFrame = null;
+      }
+
+      function attachVideo(targetVideo) {
+        videoEl = targetVideo;
+        if (stream && videoEl) {
+          videoEl.srcObject = stream;
+          videoEl.play().catch(() => {});
+        }
+      }
+
+      function startLoop() {
+        if (rafId) cancelAnimationFrame(rafId);
+
+        function tick() {
+          if (!active) return;
+          if (videoEl && videoEl.readyState >= 2 && procCtx) {
+            // Gambar mirror agar kiri di layar = kiri pemain
+            procCtx.save();
+            procCtx.scale(-1, 1);
+            procCtx.drawImage(videoEl, -procCanvas.width, 0, procCanvas.width, procCanvas.height);
+            procCtx.restore();
+
+            const frame = procCtx.getImageData(0, 0, procCanvas.width, procCanvas.height).data;
+            if (prevFrame) {
+              let leftDiff = 0;
+              let rightDiff = 0;
+              const halfW = procCanvas.width / 2;
+              const threshold = Math.max(12, 85 - sensitivity * 0.65);
+
+              for (let y = 0; y < procCanvas.height; y++) {
+                for (let x = 0; x < procCanvas.width; x++) {
+                  const idx = (y * procCanvas.width + x) * 4;
+                  const diff =
+                    Math.abs(frame[idx] - prevFrame[idx]) +
+                    Math.abs(frame[idx + 1] - prevFrame[idx + 1]) +
+                    Math.abs(frame[idx + 2] - prevFrame[idx + 2]);
+                  if (diff / 3 > threshold) {
+                    if (x < halfW) leftDiff++;
+                    else rightDiff++;
+                  }
+                }
+              }
+
+              const totalPixelsHalf = (procCanvas.width * procCanvas.height) / 2;
+              const leftRatio = Math.min(100, Math.round((leftDiff / totalPixelsHalf) * 260));
+              const rightRatio = Math.min(100, Math.round((rightDiff / totalPixelsHalf) * 260));
+              const combined = Math.max(leftRatio, rightRatio);
+
+              const waveCutoff = Math.max(12, 42 - sensitivity * 0.25);
+              let direction = null;
+              const now = performance.now();
+
+              if (now - lastWaveTime > 480) {
+                if (leftRatio > waveCutoff && leftRatio > rightRatio * 1.25) {
+                  direction = "left";
+                  lastWaveTime = now;
+                } else if (rightRatio > waveCutoff && rightRatio > leftRatio * 1.25) {
+                  direction = "right";
+                  lastWaveTime = now;
+                }
+              }
+
+              if (typeof onMotionCallback === "function") {
+                onMotionCallback({
+                  leftLevel: leftRatio,
+                  rightLevel: rightRatio,
+                  level: combined,
+                  direction
+                });
+              }
+            }
+            prevFrame = new Uint8ClampedArray(frame);
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      return {
+        startCamera,
+        stopCamera,
+        attachVideo,
+        isActive: () => active,
+        hasStream: () => Boolean(stream),
+        setSensitivity: (val) => { sensitivity = Number(val) || 55; },
+        getSensitivity: () => sensitivity,
+        onMotion: (cb) => { onMotionCallback = cb; }
+      };
+    })();
+
+    /* =========================================================================
+       5. PAPAN PERINGKAT LOKAL (LOCALSTORAGE)
+       ========================================================================= */
+    const LB_KEY = "penjaga_ekosistem_paket_a_lb_v1";
+
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LB_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLeaderboardEntry(entry) {
+      try {
+        const list = loadLeaderboard();
+        list.push(entry);
+        list.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
+        const top = list.slice(0, 8);
+        localStorage.setItem(LB_KEY, JSON.stringify(top));
+      } catch (e) {}
+    }
+
+    function clearLeaderboard() {
+      try {
+        localStorage.removeItem(LB_KEY);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       6. STATE GAME & LOOP ANIMASI OBJEK JATUH
+       ========================================================================= */
+    const state = {
+      screen: "home", // "home" | "guide" | "calibrate" | "play" | "summary"
+      playerName: "",
+      classLabel: "",
+      difficulty: "easy",
+      durationSec: 60,
+      inputMode: "touch", // "touch" | "camera"
+      cameraStatusMsg: "Kamera belum aktif. Kamu bisa mengaktifkan kamera atau memakai Sentuh/Mouse.",
+      motionPreview: { leftLevel: 0, rightLevel: 0, level: 0, lastDir: "-" },
+
+      // Status sesi bermain
+      paused: false,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      timeLeft: 60,
+      fallingItems: [],
+      selectedItemId: null,
+      lastFeedback: { kind: "neutral", text: "Arahkan objek ke BIOTIK (kiri) atau ABIOTIK (kanan) sebelum menyentuh dasar!" },
+      history: []
+    };
+
+    let gameRafId = null;
+    let lastFrameTime = 0;
+    let spawnAccumulator = 0;
+    let countdownAccumulator = 0;
+    let nextFallingUid = 1;
+    let activeDrag = null; // { uid, pointerId, offsetX, offsetY }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function showConfirmModal(title, desc, onConfirm) {
+      const wrap = document.getElementById("modalContainer");
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <div class="modal-backdrop" role="dialog" aria-modal="true">
+          <div class="modal-card">
+            <h3 style="margin:0 0 8px;font-size:1.3rem;font-weight:900;color:var(--text-main);">${esc(title)}</h3>
+            <p style="margin:0 0 18px;color:var(--text-muted);font-weight:600;">${esc(desc)}</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button type="button" id="modalCancel" class="btn btn-soft">Batal</button>
+              <button type="button" id="modalOk" class="btn btn-danger">Ya, Hapus</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("modalCancel").addEventListener("click", () => {
+        SoundFX.tap();
+        wrap.innerHTML = "";
+      });
+      document.getElementById("modalOk").addEventListener("click", () => {
+        SoundFX.tap();
+        wrap.innerHTML = "";
+        onConfirm();
+      });
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       7. RENDER HALAMAN
+       ========================================================================= */
+    function render() {
+      stopGameLoop();
+      const main = document.getElementById("mainView");
+      const homeBtn = document.getElementById("btnGlobalHome");
+      homeBtn.style.display = state.screen !== "home" ? "inline-flex" : "none";
+
+      if (state.screen === "home") {
+        main.innerHTML = renderHome();
+        bindHome();
+      } else if (state.screen === "guide") {
+        main.innerHTML = renderGuide();
+        bindGuide();
+      } else if (state.screen === "calibrate") {
+        main.innerHTML = renderCalibrate();
+        bindCalibrate();
+      } else if (state.screen === "play") {
+        main.innerHTML = renderPlay();
+        bindPlay();
+        startGameLoop();
+      } else if (state.screen === "summary") {
+        main.innerHTML = renderSummary();
+        bindSummary();
+      }
+    }
+
+    function renderHome() {
+      const lb = loadLeaderboard();
+      const lbRows = lb.length
+        ? lb.slice(0, 5).map((r, i) => `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td>${esc(r.name || "Penjaga Cilik")}</td>
+            <td>${r.score}</td>
+            <td>${r.accuracy}%</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">Belum ada catatan skor lokal. Yuk mulai bermain!</td></tr>`;
+
+      return `
+        <section class="panel">
+          <div class="start-layout">
+            <div>
+              <span class="chip chip-biotic">🌿 IPAS Paket A</span>
+              <span class="chip chip-abiotic" style="margin-left:6px;">🌍 Materi: Ekosistem</span>
+              <h2 class="hero-title">
+                Arahkan Objek Jatuh ke Zona <span class="hi-biotic">Biotik</span> atau <span class="hi-abiotic">Abiotik</span>!
+              </h2>
+              <p class="hero-desc">
+                Bantu jaga keseimbangan ekosistem dengan mengenali <strong>komponen biotik</strong> (makhluk hidup) dan
+                <strong>komponen abiotik</strong> (benda tak hidup/faktor lingkungan). Mainkan dengan lambaian tangan di depan
+                kamera, seret sentuh PID, atau mouse!
+              </p>
+
+              <div class="preview-duo">
+                <div class="zone-sample biotic">
+                  <div style="font-size:2rem;">🐸</div>
+                  <div>
+                    <div style="font-weight:900;color:var(--biotic-main);font-size:1.05rem;">ZONA BIOTIK (KIRI)</div>
+                    <div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">Makhluk hidup: hewan, tumbuhan, jamur.</div>
+                  </div>
+                </div>
+                <div class="zone-sample abiotic">
+                  <div style="font-size:2rem;">☀️</div>
+                  <div>
+                    <div style="font-weight:900;color:var(--abiotic-main);font-size:1.05rem;">ZONA ABIOTIK (KANAN)</div>
+                    <div style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">Tak hidup: cahaya, air, batu, udara, tanah.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+                <button type="button" id="btnOpenGuide" class="btn btn-soft">📖 Petunjuk Bermain</button>
+                <button type="button" id="btnOpenCalibrate" class="btn btn-abiotic">📷 Kalibrasi Kamera</button>
+              </div>
+            </div>
+
+            <div class="setup-box">
+              <h3 style="margin:0 0 10px;font-size:1.25rem;font-weight:900;">Pengaturan Permainan</h3>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="inpPlayerName">Nama Pemain (Opsional)</label>
+                  <input id="inpPlayerName" type="text" maxlength="28" placeholder="Contoh: Raka" value="${esc(state.playerName)}" />
+                </div>
+                <div class="field">
+                  <label for="inpClass">Kelas / Kelompok (Opsional)</label>
+                  <input id="inpClass" type="text" maxlength="24" placeholder="Contoh: Paket A - 4" value="${esc(state.classLabel)}" />
+                </div>
+              </div>
+
+              <span class="option-group-label">Tingkat Kesulitan</span>
+              <div class="choice-grid-3">
+                ${["easy", "medium", "hard"].map((k) => {
+                  const cfg = DIFFICULTY_CONFIG[k];
+                  return `
+                    <button type="button" class="choice-btn diff-opt ${state.difficulty === k ? "active" : ""}" data-diff="${k}">
+                      <span>${cfg.label}</span>
+                      <span class="choice-sub">${cfg.sub}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <span class="option-group-label">Durasi Permainan</span>
+              <div class="choice-grid-3">
+                ${[60, 90, 120].map((sec) => `
+                  <button type="button" class="choice-btn dur-opt ${state.durationSec === sec ? "active" : ""}" data-dur="${sec}">
+                    <span>${sec} Detik</span>
+                    <span class="choice-sub">${sec === 60 ? "Cepat" : sec === 90 ? "Standar" : "Maraton"}</span>
+                  </button>
+                `).join("")}
+              </div>
+
+              <span class="option-group-label">Mode Kontrol Utama</span>
+              <div class="choice-grid-3" style="grid-template-columns:1fr 1fr;">
+                <button type="button" class="choice-btn mode-opt ${state.inputMode === "touch" ? "active" : ""}" data-mode="touch">
+                  <span>🖐️ Sentuh / Mouse</span>
+                  <span class="choice-sub">Seret atau tekan tombol arah</span>
+                </button>
+                <button type="button" class="choice-btn mode-opt ${state.inputMode === "camera" ? "active" : ""}" data-mode="camera">
+                  <span>📷 Gerakan Kamera</span>
+                  <span class="choice-sub">Kibaskan tangan kiri/kanan</span>
+                </button>
+              </div>
+
+              <button type="button" id="btnStartPlay" class="btn btn-play btn-lg" style="width:100%;margin-top:10px;">
+                ▶️ Mulai Main Sekarang!
+              </button>
+            </div>
+          </div>
+
+          <!-- Papan Peringkat Lokal Ringkas di Beranda -->
+          <div style="margin-top:22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <h3 style="margin:0;font-size:1.15rem;font-weight:900;">🏆 Papan Peringkat Lokal (Perangkat Ini)</h3>
+              <button type="button" id="btnClearLbHome" class="btn btn-danger" style="min-height:40px;padding:6px 14px;font-size:0.86rem;">
+                🗑️ Reset Peringkat
+              </button>
+            </div>
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Nama</th>
+                  <th>Skor</th>
+                  <th>Akurasi</th>
+                </tr>
+              </thead>
+              <tbody>${lbRows}</tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderGuide() {
+      return `
+        <section class="panel">
+          <span class="chip chip-amber">📖 Panduan Siswa Paket A</span>
+          <h2 style="margin:8px 0 6px;font-size:1.65rem;font-weight:900;">Cara Bermain Penjaga Ekosistem</h2>
+          <p style="margin:0 0 14px;color:var(--text-muted);font-weight:600;">
+            Perhatikan perbedaan komponen ekosistem dan cara mengarahkan objek yang jatuh.
+          </p>
+
+          <div class="guide-grid">
+            <div class="guide-card">
+              <div style="font-size:1.8rem;">🐸🌿🐝</div>
+              <h3 style="margin:6px 0 4px;color:var(--biotic-main);font-weight:900;">1. Komponen Biotik (Kiri)</h3>
+              <p style="margin:0;font-size:0.94rem;color:var(--text-main);font-weight:600;">
+                Semua makhluk hidup dalam ekosistem: hewan, tumbuhan, dan jamur (contoh: katak, pohon pakis, ikan koi, jamur kayu, kupu-kupu, lebah).
+              </p>
+            </div>
+
+            <div class="guide-card blue">
+              <div style="font-size:1.8rem;">☀️💧🪨💨</div>
+              <h3 style="margin:6px 0 4px;color:var(--abiotic-main);font-weight:900;">2. Komponen Abiotik (Kanan)</h3>
+              <p style="margin:0;font-size:0.94rem;color:var(--text-main);font-weight:600;">
+                Benda tak hidup dan faktor fisik/kimia yang memengaruhi kehidupan (contoh: sinar matahari, air sungai, batu kali, udara/angin, tanah, awan hujan).
+              </p>
+            </div>
+
+            <div class="guide-card gold">
+              <div style="font-size:1.8rem;">📷🖐️🖱️</div>
+              <h3 style="margin:6px 0 4px;color:#92400e;font-weight:900;">3. Cara Mengarahkan &amp; Combo</h3>
+              <p style="margin:0;font-size:0.94rem;color:var(--text-main);font-weight:600;">
+                Seret objek jatuh ke zona bawah, tekan tombol arah Kiri/Kanan di layar sentuh PID, atau kibaskan tangan kiri/kanan di kamera. Jawaban beruntun menaikkan <strong>Combo</strong>!
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button type="button" id="btnGuideToCalib" class="btn btn-abiotic btn-lg">📷 Kalibrasi Kamera</button>
+            <button type="button" id="btnGuideToPlay" class="btn btn-play btn-lg">▶️ Mulai Main</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCalibrate() {
+      const sens = CameraMotionSensor.getSensitivity();
+      return `
+        <section class="panel">
+          <span class="chip chip-abiotic">📷 Kalibrasi Sensor Gerakan Kamera</span>
+          <h2 style="margin:8px 0 6px;font-size:1.6rem;font-weight:900;">Atur Sensitivitas &amp; Uji Lambaian Tangan</h2>
+          <p style="margin:0 0 14px;color:var(--text-muted);font-weight:700;">
+            🔒 Privasi Terjaga: Deteksi gerakan diproses <strong>100% lokal di browser</strong>. Gambar kamera tidak pernah direkam atau dikirim ke server manapun.
+          </p>
+
+          <div class="calib-grid">
+            <div>
+              <div class="camera-box">
+                <video id="calibVideo" autoplay playsinline muted></video>
+                <div class="camera-zone-overlay">
+                  <div class="cam-half-left"><span class="cam-tag">⬅️ Kiri (Biotik)</span></div>
+                  <div class="cam-half-right"><span class="cam-tag">Kanan (Abiotik) ➡️</span></div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+                <button type="button" id="btnEnableCam" class="btn btn-abiotic">📷 Nyalakan Kamera</button>
+                <button type="button" id="btnDisableCam" class="btn btn-soft">⏹️ Matikan Kamera</button>
+                <button type="button" id="btnFallbackTouch" class="btn btn-amber">🖐️ Pakai Mode Sentuh/Mouse</button>
+              </div>
+            </div>
+
+            <div class="setup-box">
+              <div style="font-weight:800;color:var(--text-main);margin-bottom:4px;">Status Kamera &amp; Privasi:</div>
+              <div id="camStatusText" style="font-size:0.94rem;font-weight:700;color:var(--abiotic-main);margin-bottom:12px;">
+                ${esc(state.cameraStatusMsg)}
+              </div>
+
+              <label for="sensSlider" style="font-weight:800;display:block;">
+                Sensitivitas Gerakan: <span id="sensValLabel">${sens}</span>%
+              </label>
+              <input id="sensSlider" type="range" min="15" max="95" value="${sens}" style="width:100%;margin:6px 0 12px;" />
+
+              <div style="font-weight:800;font-size:0.92rem;">Tingkat Gerakan Terdeteksi:</div>
+              <div class="meter-bar"><div id="motionMeterFill" class="meter-fill" style="width:${state.motionPreview.level}%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:800;color:var(--text-muted);">
+                <span>Kiri: <span id="leftMotionVal">${state.motionPreview.leftLevel}</span>%</span>
+                <span>Arah Terakhir: <span id="lastWaveDir">${esc(state.motionPreview.lastDir)}</span></span>
+                <span>Kanan: <span id="rightMotionVal">${state.motionPreview.rightLevel}</span>%</span>
+              </div>
+
+              <button type="button" id="btnCalibStartGame" class="btn btn-play btn-lg" style="width:100%;margin-top:18px;">
+                ▶️ Simpan &amp; Mulai Main
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPlay() {
+      const mult = getComboMultiplier(state.combo);
+      const totalAnswered = state.correctCount + state.wrongCount;
+      const fbClass = state.lastFeedback.kind === "good" ? "good" : state.lastFeedback.kind === "bad" ? "bad" : "";
+
+      return `
+        <div class="hud-bar">
+          <div class="hud-tile">
+            <div class="hud-label">Skor</div>
+            <div id="hudScore" class="hud-val" style="color:var(--biotic-main);">${state.score}</div>
+          </div>
+          <div class="hud-tile">
+            <div class="hud-label">Combo &amp; Pengali</div>
+            <div id="hudCombo" class="hud-val" style="color:var(--amber-deep);">${state.combo}x (×${mult})</div>
+          </div>
+          <div class="hud-tile">
+            <div class="hud-label">Sisa Waktu</div>
+            <div id="hudTime" class="hud-val" style="color:var(--abiotic-main);">${state.timeLeft}s</div>
+          </div>
+          <div class="hud-tile" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <div class="hud-label">Terjawab</div>
+              <div id="hudProgress" class="hud-val">${totalAnswered} objek</div>
+            </div>
+            <button type="button" id="btnPauseGame" class="btn btn-soft" style="min-height:46px;padding:8px 12px;">
+              ${state.paused ? "▶️" : "⏸️"}
+            </button>
+          </div>
+        </div>
+
+        <div id="gameStage" class="game-stage-wrap" role="application" aria-label="Arena permainan objek jatuh Biotik dan Abiotik">
+          ${state.inputMode === "camera" ? `
+            <div class="mini-cam-pip" aria-hidden="true">
+              <video id="playCamVideo" autoplay playsinline muted></video>
+              <div id="playCamBadge" class="mini-cam-badge">Kibaskan Tangan ⬅️ / ➡️</div>
+            </div>
+          ` : ""}
+
+          <div id="fallingLayer"></div>
+
+          <div class="drop-zones">
+            <div id="zoneBiotic" class="drop-zone biotic" data-zone="biotic">
+              <div style="font-size:1.3rem;">🐸 ZONA BIOTIK</div>
+              <div style="font-size:0.84rem;font-weight:700;">Makhluk Hidup (Kiri)</div>
+            </div>
+            <div id="zoneAbiotic" class="drop-zone abiotic" data-zone="abiotic">
+              <div style="font-size:1.3rem;">☀️ ZONA ABIOTIK</div>
+              <div style="font-size:0.84rem;font-weight:700;">Benda Tak Hidup (Kanan)</div>
+            </div>
+          </div>
+
+          ${state.paused ? `
+            <div class="pause-overlay">
+              <h2 style="margin:0;font-size:2rem;font-weight:900;">⏸️ Permainan Dijeda</h2>
+              <p style="margin:0;max-width:360px;font-weight:600;">Ambil napas sebentar, lalu lanjutkan menjaga ekosistem!</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+                <button type="button" id="btnResumeGame" class="btn btn-play btn-lg">▶️ Lanjutkan</button>
+                <button type="button" id="btnQuitToHome" class="btn btn-soft btn-lg">🏠 Keluar</button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+
+        <!-- Tombol arah cepat untuk layar PID / Sentuh / Keyboard -->
+        <div class="quick-steer-bar">
+          <button type="button" id="btnSteerLeft" class="steer-btn left">
+            ⬅️ Arahkan ke BIOTIK
+          </button>
+          <div class="steer-status-center" style="font-size:0.88rem;font-weight:800;color:var(--text-muted);">
+            Mode: ${state.inputMode === "camera" ? "📷 Kamera + Sentuh/Mouse" : "🖐️ Sentuh / Mouse"}
+          </div>
+          <button type="button" id="btnSteerRight" class="steer-btn right">
+            Arahkan ke ABIOTIK ➡️
+          </button>
+        </div>
+
+        <!-- Umpan Balik Edukatif -->
+        <div id="eduFeedbackBox" class="edu-feedback ${fbClass}" aria-live="polite">
+          <span id="eduFeedbackText">${esc(state.lastFeedback.text)}</span>
+          <span id="eduFeedbackTag" class="chip chip-amber">IPAS Paket A</span>
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const total = state.correctCount + state.wrongCount;
+      const accuracy = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+      const lb = loadLeaderboard();
+
+      const reviewHtml = state.history.length
+        ? state.history.slice().reverse().map((h) => `
+          <div class="review-row" style="border-color:${h.ok ? "#86efac" : "#fda4af"};background:${h.ok ? "#f0fdf4" : "#fff1f2"};">
+            <div>
+              <strong>${esc(h.name)}</strong> —
+              <span class="chip ${h.correctCat === "biotic" ? "chip-biotic" : "chip-abiotic"}" style="padding:2px 8px;font-size:0.78rem;">
+                ${h.correctCat === "biotic" ? "Biotik" : "Abiotik"}
+              </span>
+              <div style="font-size:0.86rem;color:var(--text-muted);margin-top:3px;">${esc(h.reason)}</div>
+            </div>
+            <div style="font-weight:900;color:${h.ok ? "#15803d" : "#be123c"};">
+              ${h.ok ? `✓ +${h.points}` : "✗ 0"}
+            </div>
+          </div>
+        `).join("")
+        : `<p style="color:var(--text-dim);font-weight:700;">Belum ada objek yang sempat diarahkan pada sesi ini.</p>`;
+
+      const lbHtml = lb.length
+        ? lb.map((r, i) => `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td>${esc(r.name || "Penjaga Cilik")}</td>
+            <td>${esc(r.classLabel || "-")}</td>
+            <td><strong>${r.score}</strong></td>
+            <td>${r.accuracy}%</td>
+            <td>${r.maxCombo}x</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--text-dim);">Belum ada data peringkat.</td></tr>`;
+
+      return `
+        <section class="panel">
+          <span class="chip chip-biotic">🌟 Ringkasan Hasil Permainan</span>
+          <h2 style="margin:8px 0 4px;font-size:1.75rem;font-weight:900;">
+            Hebat, ${esc(state.playerName || "Penjaga Ekosistem")}!
+          </h2>
+          <p style="margin:0;color:var(--text-muted);font-weight:700;">
+            ${state.classLabel ? `Kelas/Kelompok: ${esc(state.classLabel)} • ` : ""}
+            Tingkat: ${esc(DIFFICULTY_CONFIG[state.difficulty].label)} • Durasi: ${state.durationSec} detik
+          </p>
+
+          <div class="stats-grid">
+            <div class="hud-tile">
+              <div class="hud-label">Skor Akhir</div>
+              <div class="hud-val" style="color:var(--biotic-main);">${state.score}</div>
+            </div>
+            <div class="hud-tile">
+              <div class="hud-label">Akurasi</div>
+              <div class="hud-val" style="color:var(--abiotic-main);">${accuracy}% (${state.correctCount}/${total})</div>
+            </div>
+            <div class="hud-tile">
+              <div class="hud-label">Combo Tertinggi</div>
+              <div class="hud-val" style="color:var(--amber-deep);">${state.maxCombo}x</div>
+            </div>
+            <div class="hud-tile">
+              <div class="hud-label">Jawaban Benar</div>
+              <div class="hud-val" style="color:var(--violet);">${state.correctCount}</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+            <button type="button" id="btnPlayAgain" class="btn btn-play btn-lg">🔁 Main Lagi</button>
+            <button type="button" id="btnChangeSettings" class="btn btn-amber btn-lg">⚙️ Ganti Pengaturan</button>
+          </div>
+
+          <h3 style="margin:0 0 8px;font-size:1.15rem;font-weight:900;">Umpan Balik Objek Ekosistem</h3>
+          <div class="review-list">${reviewHtml}</div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:1.15rem;font-weight:900;">🏆 Papan Peringkat Lokal</h3>
+            <button type="button" id="btnResetLbSummary" class="btn btn-danger" style="min-height:42px;padding:6px 14px;font-size:0.88rem;">
+              🗑️ Reset Peringkat Lokal
+            </button>
+          </div>
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Skor</th>
+                <th>Akurasi</th>
+                <th>Combo</th>
+              </tr>
+            </thead>
+            <tbody>${lbHtml}</tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       8. BINDING EVENT TIAP HALAMAN
+       ========================================================================= */
+    function readInputsFromHome() {
+      const n = document.getElementById("inpPlayerName");
+      const c = document.getElementById("inpClass");
+      if (n) state.playerName = n.value.trim();
+      if (c) state.classLabel = c.value.trim();
+    }
+
+    function bindHome() {
+      document.querySelectorAll(".diff-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          SoundFX.tap();
+          readInputsFromHome();
+          state.difficulty = b.getAttribute("data-diff");
+          render();
+        });
+      });
+
+      document.querySelectorAll(".dur-opt").forEach((b) => {
+        b.addEventListener("click", () => {
+          SoundFX.tap();
+          readInputsFromHome();
+          state.durationSec = Number(b.getAttribute("data-dur")) || 60;
+          render();
+        });
+      });
+
+      document.querySelectorAll(".mode-opt").forEach((b) => {
+        b.addEventListener("click", async () => {
+          SoundFX.tap();
+          readInputsFromHome();
+          const chosen = b.getAttribute("data-mode");
+          if (chosen === "camera") {
+            state.inputMode = "camera";
+            state.screen = "calibrate";
+            render();
+          } else {
+            state.inputMode = "touch";
+            render();
+          }
+        });
+      });
+
+      document.getElementById("btnOpenGuide").addEventListener("click", () => {
+        SoundFX.tap();
+        readInputsFromHome();
+        state.screen = "guide";
+        render();
+      });
+
+      document.getElementById("btnOpenCalibrate").addEventListener("click", () => {
+        SoundFX.tap();
+        readInputsFromHome();
+        state.screen = "calibrate";
+        render();
+      });
+
+      document.getElementById("btnStartPlay").addEventListener("click", async () => {
+        SoundFX.tap();
+        readInputsFromHome();
+        if (state.inputMode === "camera" && !CameraMotionSensor.hasStream()) {
+          const res = await CameraMotionSensor.startCamera(null);
+          if (!res.ok) {
+            state.inputMode = "touch";
+            state.cameraStatusMsg = res.reason;
+            showToast(res.reason);
+          }
+        }
+        startNewGameSession();
+      });
+
+      document.getElementById("btnClearLbHome").addEventListener("click", () => {
+        SoundFX.tap();
+        showConfirmModal(
+          "Reset Peringkat Lokal?",
+          "Semua catatan skor di papan peringkat perangkat ini akan dihapus.",
+          () => {
+            clearLeaderboard();
+            render();
+            showToast("Peringkat lokal telah dihapus.");
+          }
+        );
+      });
+    }
+
+    function bindGuide() {
+      document.getElementById("btnGuideToCalib").addEventListener("click", () => {
+        SoundFX.tap();
+        state.screen = "calibrate";
+        render();
+      });
+      document.getElementById("btnGuideToPlay").addEventListener("click", () => {
+        SoundFX.tap();
+        startNewGameSession();
+      });
+    }
+
+    function bindCalibrate() {
+      const vid = document.getElementById("calibVideo");
+      const statusEl = document.getElementById("camStatusText");
+      const meterEl = document.getElementById("motionMeterFill");
+      const leftEl = document.getElementById("leftMotionVal");
+      const rightEl = document.getElementById("rightMotionVal");
+      const dirEl = document.getElementById("lastWaveDir");
+      const slider = document.getElementById("sensSlider");
+      const sensLbl = document.getElementById("sensValLabel");
+
+      if (CameraMotionSensor.hasStream()) {
+        CameraMotionSensor.attachVideo(vid);
+      }
+
+      CameraMotionSensor.onMotion((data) => {
+        state.motionPreview.leftLevel = data.leftLevel;
+        state.motionPreview.rightLevel = data.rightLevel;
+        state.motionPreview.level = data.level;
+        if (data.direction) {
+          state.motionPreview.lastDir = data.direction === "left" ? "⬅️ Kiri (Biotik)" : "Kanan (Abiotik) ➡️";
+        }
+        if (meterEl) meterEl.style.width = `${data.level}%`;
+        if (leftEl) leftEl.textContent = String(data.leftLevel);
+        if (rightEl) rightEl.textContent = String(data.rightLevel);
+        if (dirEl) dirEl.textContent = state.motionPreview.lastDir;
+      });
+
+      slider.addEventListener("input", () => {
+        CameraMotionSensor.setSensitivity(slider.value);
+        sensLbl.textContent = slider.value;
+      });
+
+      document.getElementById("btnEnableCam").addEventListener("click", async () => {
+        SoundFX.tap();
+        statusEl.textContent = "Meminta izin kamera...";
+        const res = await CameraMotionSensor.startCamera(vid);
+        if (res.ok) {
+          state.inputMode = "camera";
+          state.cameraStatusMsg = "Kamera aktif! Kibaskan tangan di sisi kiri atau kanan.";
+          statusEl.textContent = state.cameraStatusMsg;
+          showToast("Kamera aktif untuk deteksi gerakan lokal.");
+        } else {
+          state.inputMode = "touch";
+          state.cameraStatusMsg = res.reason;
+          statusEl.textContent = state.cameraStatusMsg;
+          showToast(res.reason);
+        }
+      });
+
+      document.getElementById("btnDisableCam").addEventListener("click", () => {
+        SoundFX.tap();
+        CameraMotionSensor.stopCamera();
+        state.cameraStatusMsg = "Kamera dimatikan. Kamu dapat menggunakan Mode Sentuh/Mouse.";
+        statusEl.textContent = state.cameraStatusMsg;
+      });
+
+      document.getElementById("btnFallbackTouch").addEventListener("click", () => {
+        SoundFX.tap();
+        CameraMotionSensor.stopCamera();
+        state.inputMode = "touch";
+        showToast("Mode Sentuh / Mouse dipilih.");
+        startNewGameSession();
+      });
+
+      document.getElementById("btnCalibStartGame").addEventListener("click", () => {
+        SoundFX.tap();
+        if (CameraMotionSensor.hasStream()) {
+          state.inputMode = "camera";
+        }
+        startNewGameSession();
+      });
+    }
+
+    /* =========================================================================
+       9. LOGIKA PERMAINAN OBJEK JATUH, MULTI-TOUCH & GERAKAN KAMERA
+       ========================================================================= */
+    function getComboMultiplier(combo) {
+      if (combo >= 8) return 3;
+      if (combo >= 4) return 2;
+      return 1;
+    }
+
+    function startNewGameSession() {
+      state.paused = false;
+      state.score = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.timeLeft = state.durationSec;
+      state.fallingItems = [];
+      state.selectedItemId = null;
+      state.history = [];
+      state.lastFeedback = {
+        kind: "neutral",
+        text: "Arahkan objek ke BIOTIK (kiri) atau ABIOTIK (kanan) dengan seret sentuh, tombol arah, atau lambaian tangan!"
+      };
+      spawnAccumulator = 9999; // Langsung munculkan objek pertama
+      countdownAccumulator = 0;
+      state.screen = "play";
+      render();
+    }
+
+    function spawnFallingObject(stageWidth) {
+      const cfg = DIFFICULTY_CONFIG[state.difficulty];
+      if (state.fallingItems.length >= cfg.maxConcurrent) return;
+
+      const template = ECOSYSTEM_ITEMS[Math.floor(Math.random() * ECOSYSTEM_ITEMS.length)];
+      const itemW = Math.min(156, Math.max(116, stageWidth * 0.16));
+      const minX = 12;
+      const maxX = Math.max(minX + 10, stageWidth - itemW - 12);
+      const x = minX + Math.random() * (maxX - minX);
+
+      const obj = {
+        uid: nextFallingUid++,
+        ...template,
+        x,
+        y: -78,
+        w: itemW,
+        h: 82,
+        vy: cfg.fallSpeed * (0.9 + Math.random() * 0.25),
+        targetZone: null // "biotic" | "abiotic" | null
+      };
+
+      state.fallingItems.push(obj);
+      if (!state.selectedItemId) {
+        state.selectedItemId = obj.uid;
+      }
+    }
+
+    function resolveItemPlacement(item, chosenZone, stageHeight) {
+      const idx = state.fallingItems.findIndex((it) => it.uid === item.uid);
+      if (idx === -1) return;
+      state.fallingItems.splice(idx, 1);
+
+      if (state.selectedItemId === item.uid) {
+        state.selectedItemId = state.fallingItems.length ? state.fallingItems[0].uid : null;
+      }
+
+      const isCorrect = chosenZone && chosenZone === item.category;
+      const zoneEl = document.getElementById(chosenZone === "biotic" ? "zoneBiotic" : "zoneAbiotic");
+
+      if (isCorrect) {
+        state.combo += 1;
+        if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+        const mult = getComboMultiplier(state.combo);
+        const pts = 10 * mult;
+        state.score += pts;
+        state.correctCount += 1;
+        SoundFX.correct(state.combo);
+        flashZone(zoneEl, "flash-ok");
+        setEduFeedback("good", `Benar! ${item.name} (+${pts} poin) — ${item.reason}`);
+        state.history.push({ name: item.name, correctCat: item.category, reason: item.reason, ok: true, points: pts });
+      } else {
+        state.combo = 0;
+        state.wrongCount += 1;
+        SoundFX.wrong();
+        if (zoneEl) flashZone(zoneEl, "flash-err");
+        const reasonPrefix = chosenZone
+          ? `Kurang tepat diarahkan ke ${chosenZone === "biotic" ? "Biotik" : "Abiotik"}.`
+          : `${item.name} menyentuh dasar sebelum diarahkan.`;
+        setEduFeedback("bad", `${reasonPrefix} ${item.reason}`);
+        state.history.push({ name: item.name, correctCat: item.category, reason: item.reason, ok: false, points: 0 });
+      }
+
+      updateHudDom();
+    }
+
+    function flashZone(el, cls) {
+      if (!el) return;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 260);
+    }
+
+    function setEduFeedback(kind, text) {
+      state.lastFeedback = { kind, text };
+      const box = document.getElementById("eduFeedbackBox");
+      const txt = document.getElementById("eduFeedbackText");
+      if (box) {
+        box.className = `edu-feedback ${kind}`;
+      }
+      if (txt) {
+        txt.textContent = text;
+      }
+    }
+
+    function updateHudDom() {
+      const sEl = document.getElementById("hudScore");
+      const cEl = document.getElementById("hudCombo");
+      const tEl = document.getElementById("hudTime");
+      const pEl = document.getElementById("hudProgress");
+      if (sEl) sEl.textContent = String(state.score);
+      if (cEl) cEl.textContent = `${state.combo}x (×${getComboMultiplier(state.combo)})`;
+      if (tEl) tEl.textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
+      if (pEl) pEl.textContent = `${state.correctCount + state.wrongCount} objek`;
+    }
+
+    function steerActiveItem(dir) {
+      // dir: "left" ("biotic") | "right" ("abiotic")
+      if (state.paused || state.screen !== "play") return;
+      const stage = document.getElementById("gameStage");
+      if (!stage) return;
+
+      let target = state.fallingItems.find((it) => it.uid === state.selectedItemId) || state.fallingItems[0];
+      if (!target) return;
+
+      const stageW = stage.clientWidth;
+      const stageH = stage.clientHeight;
+      target.targetZone = dir === "left" ? "biotic" : "abiotic";
+      target.x = dir === "left"
+        ? Math.max(14, stageW * 0.14)
+        : Math.min(stageW - target.w - 14, stageW * 0.86 - target.w);
+      target.y = Math.max(target.y + 38, stageH - 155);
+      SoundFX.tap();
+    }
+
+    function bindPlay() {
+      const stage = document.getElementById("gameStage");
+      const layer = document.getElementById("fallingLayer");
+      const zoneBio = document.getElementById("zoneBiotic");
+      const zoneAbio = document.getElementById("zoneAbiotic");
+      const playVid = document.getElementById("playCamVideo");
+
+      if (state.inputMode === "camera" && playVid && CameraMotionSensor.hasStream()) {
+        CameraMotionSensor.attachVideo(playVid);
+      }
+
+      CameraMotionSensor.onMotion((data) => {
+        if (state.screen !== "play" || state.paused || state.inputMode !== "camera") return;
+        const badge = document.getElementById("playCamBadge");
+        if (data.direction === "left") {
+          if (badge) badge.textContent = "⬅️ Gerak Kiri (Biotik)";
+          steerActiveItem("left");
+        } else if (data.direction === "right") {
+          if (badge) badge.textContent = "Gerak Kanan (Abiotik) ➡️";
+          steerActiveItem("right");
+        }
+      });
+
+      // Tombol arah cepat (mendukung multi-sentuh PID)
+      document.getElementById("btnSteerLeft").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        steerActiveItem("left");
+      });
+      document.getElementById("btnSteerRight").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        steerActiveItem("right");
+      });
+
+      // Pause & Resume
+      const pauseBtn = document.getElementById("btnPauseGame");
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", () => {
+          SoundFX.tap();
+          state.paused = !state.paused;
+          render();
+        });
+      }
+      const resumeBtn = document.getElementById("btnResumeGame");
+      if (resumeBtn) {
+        resumeBtn.addEventListener("click", () => {
+          SoundFX.tap();
+          state.paused = false;
+          render();
+        });
+      }
+      const quitBtn = document.getElementById("btnQuitToHome");
+      if (quitBtn) {
+        quitBtn.addEventListener("click", () => {
+          SoundFX.tap();
+          state.screen = "home";
+          render();
+        });
+      }
+
+      // Drag multi-touch / pointer pada objek jatuh
+      layer.addEventListener("pointerdown", (e) => {
+        if (state.paused) return;
+        const card = e.target.closest(".falling-item");
+        if (!card) return;
+        const uid = Number(card.getAttribute("data-uid"));
+        const item = state.fallingItems.find((it) => it.uid === uid);
+        if (!item) return;
+
+        e.preventDefault();
+        state.selectedItemId = uid;
+        const stageRect = stage.getBoundingClientRect();
+        activeDrag = {
+          uid,
+          pointerId: e.pointerId,
+          offsetX: e.clientX - stageRect.left - item.x,
+          offsetY: e.clientY - stageRect.top - item.y
+        };
+        card.classList.add("dragging");
+      }, { passive: false });
+
+      window.addEventListener("pointermove", handleWindowPointerMove, { passive: false });
+      window.addEventListener("pointerup", handleWindowPointerUp);
+      window.addEventListener("pointercancel", handleWindowPointerUp);
+
+      function handleWindowPointerMove(e) {
+        if (!activeDrag || e.pointerId !== activeDrag.pointerId || state.paused) return;
+        const stageEl = document.getElementById("gameStage");
+        if (!stageEl) return;
+        const item = state.fallingItems.find((it) => it.uid === activeDrag.uid);
+        if (!item) return;
+
+        e.preventDefault();
+        const rect = stageEl.getBoundingClientRect();
+        const nx = e.clientX - rect.left - activeDrag.offsetX;
+        const ny = e.clientY - rect.top - activeDrag.offsetY;
+        item.x = Math.max(4, Math.min(rect.width - item.w - 4, nx));
+        item.y = Math.max(4, Math.min(rect.height - item.h - 10, ny));
+
+        // Sorot zona jawaban jika objek di dekat bagian bawah
+        const centerX = item.x + item.w / 2;
+        const inLower = item.y + item.h > rect.height - 140;
+        if (zoneBio && zoneAbio) {
+          zoneBio.classList.toggle("active-hover", inLower && centerX < rect.width / 2);
+          zoneAbio.classList.toggle("active-hover", inLower && centerX >= rect.width / 2);
+        }
+      }
+
+      function handleWindowPointerUp(e) {
+        if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+        const stageEl = document.getElementById("gameStage");
+        const item = state.fallingItems.find((it) => it.uid === activeDrag.uid);
+        activeDrag = null;
+        if (zoneBio) zoneBio.classList.remove("active-hover");
+        if (zoneAbio) zoneAbio.classList.remove("active-hover");
+
+        if (!item || !stageEl) return;
+        const rect = stageEl.getBoundingClientRect();
+        const centerX = item.x + item.w / 2;
+        const bottomY = item.y + item.h;
+
+        // Jika dilepas di area bawah (zona jawaban), langsung evaluasi
+        if (bottomY >= rect.height - 135) {
+          const chosen = centerX < rect.width / 2 ? "biotic" : "abiotic";
+          resolveItemPlacement(item, chosen, rect.height);
+        }
+      }
+    }
+
+    function startGameLoop() {
+      stopGameLoop();
+      lastFrameTime = performance.now();
+
+      function step(now) {
+        if (state.screen !== "play") return;
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        const stage = document.getElementById("gameStage");
+        const layer = document.getElementById("fallingLayer");
+        if (!stage || !layer) return;
+
+        if (!state.paused) {
+          // Hitung mundur waktu
+          countdownAccumulator += dt;
+          if (countdownAccumulator >= 1) {
+            const wholeSec = Math.floor(countdownAccumulator);
+            countdownAccumulator -= wholeSec;
+            state.timeLeft = Math.max(0, state.timeLeft - wholeSec);
+            updateHudDom();
+            if (state.timeLeft <= 0) {
+              finishGameSession();
+              return;
+            }
+          }
+
+          // Spawn objek jatuh baru
+          const cfg = DIFFICULTY_CONFIG[state.difficulty];
+          spawnAccumulator += dt * 1000;
+          if (spawnAccumulator >= cfg.spawnInterval) {
+            spawnAccumulator = 0;
+            spawnFallingObject(stage.clientWidth);
+          }
+
+          // Perbarui posisi jatuh tiap objek
+          const stageH = stage.clientHeight;
+          const zoneTop = stageH - 126;
+          const toResolve = [];
+
+          state.fallingItems.forEach((item) => {
+            const isBeingDragged = activeDrag && activeDrag.uid === item.uid;
+            if (!isBeingDragged) {
+              const speedMult = item.targetZone ? 2.4 : 1;
+              item.y += item.vy * speedMult * dt;
+            }
+            if (item.y + item.h >= zoneTop) {
+              const chosen = item.targetZone || null;
+              toResolve.push({ item, chosen });
+            }
+          });
+
+          toResolve.forEach(({ item, chosen }) => {
+            resolveItemPlacement(item, chosen, stageH);
+          });
+
+          // Render DOM objek jatuh
+          renderFallingDom(layer, stage.clientWidth);
+        }
+
+        gameRafId = requestAnimationFrame(step);
+      }
+
+      gameRafId = requestAnimationFrame(step);
+    }
+
+    function renderFallingDom(layer, stageWidth) {
+      layer.innerHTML = state.fallingItems.map((it) => {
+        const isSel = it.uid === state.selectedItemId;
+        const isDrag = activeDrag && activeDrag.uid === it.uid;
+        const cls = [
+          "falling-item",
+          isDrag ? "dragging" : "",
+          it.targetZone === "biotic" ? "targeted-left" : "",
+          it.targetZone === "abiotic" ? "targeted-right" : ""
+        ].filter(Boolean).join(" ");
+
+        return `
+          <div class="${cls}" data-uid="${it.uid}" style="transform:translate3d(${it.x}px, ${it.y}px, 0);width:${it.w}px;${isSel ? "outline:3px solid #f59e0b;" : ""}">
+            ${it.svg}
+            <div class="falling-label">${esc(it.name)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function stopGameLoop() {
+      if (gameRafId) {
+        cancelAnimationFrame(gameRafId);
+        gameRafId = null;
+      }
+      activeDrag = null;
+    }
+
+    function finishGameSession() {
+      stopGameLoop();
+      SoundFX.finish();
+      const total = state.correctCount + state.wrongCount;
+      const accuracy = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+      saveLeaderboardEntry({
+        name: state.playerName || "Penjaga Cilik",
+        classLabel: state.classLabel || "-",
+        score: state.score,
+        accuracy,
+        maxCombo: state.maxCombo,
+        date: new Date().toLocaleDateString("id-ID")
+      });
+
+      if (state.score >= 80 || accuracy >= 75) {
+        Confetti.burst(2400);
+      }
+
+      state.screen = "summary";
+      render();
+    }
+
+    function bindSummary() {
+      document.getElementById("btnPlayAgain").addEventListener("click", () => {
+        SoundFX.tap();
+        startNewGameSession();
+      });
+
+      document.getElementById("btnChangeSettings").addEventListener("click", () => {
+        SoundFX.tap();
+        state.screen = "home";
+        render();
+      });
+
+      document.getElementById("btnResetLbSummary").addEventListener("click", () => {
+        SoundFX.tap();
+        showConfirmModal(
+          "Reset Peringkat Lokal?",
+          "Hapus semua skor yang tersimpan di papan peringkat lokal browser ini?",
+          () => {
+            clearLeaderboard();
+            render();
+            showToast("Peringkat lokal telah direset.");
+          }
+        );
+      });
+    }
+
+    /* =========================================================================
+       10. KONTROL GLOBAL (SUARA, LAYAR PENUH, BERANDA & KEYBOARD)
+       ========================================================================= */
+    document.getElementById("btnGlobalSound").addEventListener("click", () => {
+      const next = !SoundFX.isMuted();
+      SoundFX.setMuted(next);
+      if (!next) SoundFX.tap();
+      document.getElementById("btnGlobalSound").setAttribute("aria-pressed", String(next));
+      document.getElementById("soundIcon").textContent = next ? "🔇" : "🔊";
+      document.getElementById("soundText").textContent = next ? "Bisukan" : "Suara";
+    });
+
+    document.getElementById("btnGlobalFullscreen").addEventListener("click", async () => {
+      SoundFX.tap();
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (e) {
+        showToast("Layar penuh tidak didukung atau diblokir oleh frame saat ini.");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      const isFs = Boolean(document.fullscreenElement);
+      const btn = document.getElementById("btnGlobalFullscreen");
+      btn.setAttribute("aria-pressed", String(isFs));
+      document.getElementById("fsIcon").textContent = isFs ? "🗗" : "⛶";
+      document.getElementById("fsText").textContent = isFs ? "Keluar Penuh" : "Layar Penuh";
+    });
+
+    document.getElementById("btnGlobalHome").addEventListener("click", () => {
+      SoundFX.tap();
+      stopGameLoop();
+      state.screen = "home";
+      render();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (state.screen !== "play" || state.paused) return;
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        steerActiveItem("left");
+      } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        steerActiveItem("right");
+      }
+    });
+
+    // Tampilan awal
+    render();
+  </script>
+</body>
+</html>
